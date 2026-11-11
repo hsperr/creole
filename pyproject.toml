@@ -1,0 +1,19 @@
+[project]
+name = "creole-bridge"
+version = "1.0.0"
+description = "Creole: a contract-bridge bot that bids 33 bidding systems with one neural net and plays the cards with a belief net + PIMC"
+readme = "README.md"
+license = "Apache-2.0"
+authors = [{ name = "Henning Sperr" }]
+requires-python = ">=3.10"
+dependencies = ["torch>=2.2", "numpy", "endplay==0.5.12", "flask>=3.0", "gunicorn>=21.0"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["creole*"]

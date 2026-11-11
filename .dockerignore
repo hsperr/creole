@@ -1,0 +1,9 @@
+*
+!pyproject.toml
+!README.md
+!LICENSE
+!creole/
+!weights/creole_bid_rl2_s4500.pt
+!weights/creole_belief_m2_s61962.pt
+**/__pycache__
+*.pyc
