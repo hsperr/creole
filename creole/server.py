@@ -22,7 +22,7 @@ import numpy as np
 import torch
 from flask import Flask, jsonify, request
 
-from creole import model, pimc
+from creole import __version__ as VERSION, model, pimc
 from creole.bridge.auction import AuctionState
 from creole.bridge.calls import DOUBLE, PASS, REDOUBLE, STRAIN_PERM
 from creole.bridge.play import PlayBatch
@@ -32,6 +32,7 @@ from creole.deck import RANKS, SUITS, card_name, trick_best
 SEATS = "NESW"
 STRAINS = "CDHSN"                # bid index = (level - 1) * 5 + strain (cards are S H D C)
 BID_FILE, BELIEF_FILE = "creole_bid_rl2_s4500.pt", "creole_belief_m2_s61962.pt"
+CHECKPOINTS = {"bid": BID_FILE.removesuffix(".pt"), "belief": BELIEF_FILE.removesuffix(".pt")}
 
 # Seat API names (seat-api.html §3) on top of the registry names, any case.
 ALIASES = {"21GF-GIB": "2/1", "21GF": "2/1", "WBRIDGE5:OWN": "wb5", "PIDGIN:VIENNA": "VieNNa", "PIDGIN:OWN": "VieNNa"}
@@ -322,13 +323,14 @@ def create_app(weights_dir: str | None = None) -> Flask:
     @app.get("/apis/brill/")
     def root():
         return jsonify(ok=True, api="Brill Seat Robot API (BEN-compatible)", models=["Creole"],
-                       default_model="Creole", endpoints=["/apis/brill/bid", "/apis/brill/lead", "/apis/brill/play"],
+                       default_model="Creole", version=VERSION, checkpoints=CHECKPOINTS,
+                       pimc_budget_s=str(pimc.BUDGET_S), endpoints=["/apis/brill/bid", "/apis/brill/lead", "/apis/brill/play"],
                        systems=model.SYSTEM_IDS, aliases=ALIASES, families=model.catalog(),
                        cardings=["UDCA", "STANDARD"], defaults=DEFAULTS)
 
     @app.get("/health")
     def health():
-        return jsonify(ok=True)
+        return jsonify(ok=True, version=VERSION, checkpoints=CHECKPOINTS)
 
     @app.get("/apis/brill/bid")
     def bid():

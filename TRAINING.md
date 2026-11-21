@@ -73,7 +73,7 @@ An earlier RL run (`rl1`) with BEN's nets as opponents gained in SAYC and 2/1 bu
 For each card: the belief net gives owner probabilities for every unseen card from the seat's view.
 Layouts are drawn card by card (respecting voids shown), importance-weighted toward the belief, with
 256 draws at a time up to 4,096 until the effective sample size reaches 16, then resampled to 64.
-The distinct layouts are solved double dummy, most frequent first, for up to 0.6 s (at least 16).
+The distinct layouts are solved double dummy, most frequent first; all of them in the evaluated runs.
 Best mean tricks wins; ties within 0.05 tricks go to the joint net's card head.
 
 Search in the card play is worth about +1 IMP/board over the raw policy, more than every card-play

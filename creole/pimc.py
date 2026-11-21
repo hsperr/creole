@@ -46,9 +46,9 @@ def systems(pair):
         SYSTEMS.reset(token)
 
 K, N_RAW, MAX_RAW, MIN_ESS, TIE_EPS = 64, 256, 4096, 16.0, 0.05
-# DD solving stops after this many seconds once MIN_SOLVED layouts are in (most-drawn first):
-# the opening tricks would otherwise take ~2 s a card on one CPU.
-BUDGET_S, MIN_SOLVED = float(os.environ.get("PIMC_BUDGET_S", "0.6")), 16
+# Optional clock: DD solving stops after this many seconds once MIN_SOLVED layouts are in (most-drawn
+# first). Unset, every layout is solved, as in the evaluated runs; the opening tricks take ~2 s a card on one CPU.
+BUDGET_S, MIN_SOLVED = float(os.environ.get("PIMC_BUDGET_S", "inf")), 16
 TRUMP_OF_STRAIN = [3, 2, 1, 0, 4]       # bid strain C D H S N -> card suit (S H D C), 4 = notrump
 SUIT = np.arange(52) // 13
 RANKS = "AKQJT98765432"

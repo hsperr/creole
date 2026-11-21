@@ -29,8 +29,10 @@ scripts/get_weights.sh            # weights/ from huggingface.co/hsperr/creole (
 gunicorn --threads 4 -b 0.0.0.0:8080 'creole.server:create_app()'
 ```
 
-It needs about 0.7 GB of memory. On one CPU thread a call takes about 15 ms and a card about
-0.2 s (0.5 s at the 90th percentile). `PIMC_BUDGET_S` (default 0.6) caps double-dummy solving per card.
+It needs about 0.7 GB of memory. On one CPU thread a call takes about 15 ms. Card play solves every
+sampled layout double dummy, as in the evaluated runs: up to ~2 s a card on the opening tricks.
+`PIMC_BUDGET_S=0.6` caps solving per card (at least 16 layouts) on slow hardware.
+`GET /apis/brill/` reports the version and checkpoint names.
 
 ## API
 
