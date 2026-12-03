@@ -54,9 +54,10 @@ cards. Pass the system per side as `ourSystem` / `theirSystem`; the full list is
   Call head: 38 calls. Card head: a 2-layer attention encoder over the 52 cards.
 - **Belief net.** Gated MLP, 8 SwiGLU blocks, width 1024. Reads the seat's view (hand, dummy, cards
   played, the auction), both systems and a card-play-style token; outputs each unseen card's owner.
-- **Card play.** Layouts drawn from the belief net (importance-weighted, resampled to 64), solved
-  double dummy for up to 0.6 s per card; best mean tricks wins, the joint net's card head breaks
-  ties within 0.05 tricks. Bidding is greedy: no search during the auction.
+- **Card play.** Layouts drawn from temperature-softened belief probabilities (`T = 1.3`,
+  importance-weighted, resampled to 64), all solved double dummy with no time limit; best expected
+  duplicate contract score wins (with a joint-net opening-lead prior), and the joint net's card head
+  breaks ties within 15 points by masked argmax. Bidding is greedy: no search during the auction.
 
 ## Training
 

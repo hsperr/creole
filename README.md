@@ -29,9 +29,11 @@ scripts/get_weights.sh            # weights/ from huggingface.co/hsperr/creole (
 gunicorn --threads 4 -b 0.0.0.0:8080 'creole.server:create_app()'
 ```
 
-It needs about 0.7 GB of memory. On one CPU thread a call takes about 15 ms. Card play solves every
-sampled layout double dummy, as in the evaluated runs: up to ~2 s a card on the opening tricks.
-`PIMC_BUDGET_S=0.6` caps solving per card (at least 16 layouts) on slow hardware.
+It needs about 0.7 GB of memory. On one CPU thread a call takes about 15 ms. Card play solves all 64
+sampled layouts double dummy with no time limit (up to ~2 s a card on the opening tricks), scoring each
+layout by expected duplicate contract score with temperature-softened beliefs (`T = 1.3`), a joint-net
+opening-lead prior, and masked-argmax tiebreak within 15 points (+0.420 ± 0.242 IMP/board vs Creole V1
+on 1,000 paired `2/1` boards).
 `GET /apis/brill/` reports the version and checkpoint names.
 
 ## API

@@ -31,6 +31,13 @@ def test_lead_then_play_is_deterministic(client):
     assert r.status_code == 200 and r.json["card"], r.json
 
 
+def test_root_and_health(client):
+    r = client.get("/apis/brill/")
+    assert r.status_code == 200 and r.json["ok"] and r.json["version"] == "2.0.0"
+    h = client.get("/health")
+    assert h.status_code == 200 and h.json["ok"] and h.json["version"] == "2.0.0"
+
+
 def test_bad_requests_are_400(client):
     base = "/apis/brill/bid?seat=N&dealer=N&vul=None&hand=AKQ2.KJ4.T98.762&ctx="
     assert client.get(base + "&ourSystem=NOPE").status_code == 400

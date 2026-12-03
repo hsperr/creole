@@ -324,7 +324,7 @@ def create_app(weights_dir: str | None = None) -> Flask:
     def root():
         return jsonify(ok=True, api="Brill Seat Robot API (BEN-compatible)", models=["Creole"],
                        default_model="Creole", version=VERSION, checkpoints=CHECKPOINTS,
-                       pimc_budget_s=str(pimc.BUDGET_S), endpoints=["/apis/brill/bid", "/apis/brill/lead", "/apis/brill/play"],
+                       endpoints=["/apis/brill/bid", "/apis/brill/lead", "/apis/brill/play"],
                        systems=model.SYSTEM_IDS, aliases=ALIASES, families=model.catalog(),
                        cardings=["UDCA", "STANDARD"], defaults=DEFAULTS)
 

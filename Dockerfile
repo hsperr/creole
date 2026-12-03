@@ -5,13 +5,13 @@
 #   curl 'localhost:8080/apis/brill/bid?seat=N&dealer=N&vul=None&hand=AKQ2.KJ4.T98.762&ctx=&ourSystem=2/1&theirSystem=2/1'
 FROM python:3.12-slim
 LABEL org.opencontainers.image.source="https://github.com/hsperr/creole" \
-      org.opencontainers.image.version="1.0.1" \
+      org.opencontainers.image.version="2.0.0" \
       org.opencontainers.image.licenses="Apache-2.0" \
       creole.bid_checkpoint="creole_bid_rl2_s4500" \
       creole.belief_checkpoint="creole_belief_m2_s61962"
 
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 OMP_NUM_THREADS=1 \
-    CREOLE_WEIGHTS=/app/weights PIMC_BUDGET_S=inf
+    CREOLE_WEIGHTS=/app/weights
 WORKDIR /app
 
 # torch from the CPU-only index: the default wheel drags in ~2 GB of CUDA.
